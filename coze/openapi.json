@@ -1,0 +1,166 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AI 名片线索回传 API",
+    "version": "1.0.0",
+    "description": "供 Coze 插件或工作流调用，把客户提问、留资和来源写入 AI 名片销售后台。"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR_DOMAIN_HERE",
+      "description": "替换成你的线上后台域名，不要使用 127.0.0.1"
+    }
+  ],
+  "paths": {
+    "/api/coze/lead": {
+      "post": {
+        "operationId": "recordAiCardLead",
+        "summary": "回传 AI 名片客户线索",
+        "description": "客户在 Coze 智能体中提问或留资时调用此接口，后台会记录客户问题、联系方式、来源、意向评分和跟进建议。",
+        "parameters": [
+          {
+            "name": "X-Coze-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "如果后台配置了 COZE_WEBHOOK_SECRET，需要传入同一个密钥。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadCallbackRequest"
+              },
+              "examples": {
+                "questionOnly": {
+                  "summary": "只回传客户问题",
+                  "value": {
+                    "cardId": "default",
+                    "visitor": "coze_user_001",
+                    "source": "coze",
+                    "message": "你们怎么收费？有没有类似案例？",
+                    "action": "客户提问"
+                  }
+                },
+                "withContact": {
+                  "summary": "回传问题和联系方式",
+                  "value": {
+                    "cardId": "default",
+                    "visitor": "coze_user_001",
+                    "source": "coze",
+                    "message": "我想了解价格和案例，方便加微信吗？",
+                    "action": "提交预约留资",
+                    "contact": {
+                      "name": "李总",
+                      "phone": "wx-lizong",
+                      "need": "想了解 AI 名片费用和招商加盟案例",
+                      "preferredTime": "明天下午"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "线索已记录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadCallbackResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥不正确"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LeadCallbackRequest": {
+        "type": "object",
+        "required": ["visitor"],
+        "properties": {
+          "cardId": {
+            "type": "string",
+            "description": "AI 名片 ID，默认 default。"
+          },
+          "visitor": {
+            "type": "string",
+            "description": "客户昵称、客户自报姓名或 Coze user_id。"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "可选，Coze 用户 ID。visitor 为空时后台会使用此字段。"
+          },
+          "source": {
+            "type": "string",
+            "description": "来源，建议填 coze。"
+          },
+          "message": {
+            "type": "string",
+            "description": "客户提问内容。"
+          },
+          "question": {
+            "type": "string",
+            "description": "可选，等同 message。"
+          },
+          "action": {
+            "type": "string",
+            "description": "客户行为，例如 客户提问、提交预约留资、想了解价格。"
+          },
+          "contact": {
+            "$ref": "#/components/schemas/Contact"
+          },
+          "secret": {
+            "type": "string",
+            "description": "不推荐。无法配置请求头时，可临时把密钥放在 body。"
+          }
+        }
+      },
+      "Contact": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "description": "电话、微信或邮箱。"
+          },
+          "need": {
+            "type": "string",
+            "description": "客户需求。"
+          },
+          "preferredTime": {
+            "type": "string",
+            "description": "期望沟通时间。"
+          }
+        }
+      },
+      "LeadCallbackResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "lead": {
+            "type": "object"
+          },
+          "insight": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

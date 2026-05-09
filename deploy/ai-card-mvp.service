@@ -1,0 +1,16 @@
+[Unit]
+Description=AI Card MVP
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ai-card-mvp
+EnvironmentFile=/opt/ai-card-mvp/.env
+ExecStart=/usr/bin/python3 /opt/ai-card-mvp/server.py
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

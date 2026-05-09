@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 销售名片 MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <strong>销售分身</strong>
+            <span>AI 名片 MVP</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="card" type="button">客户名片</button>
+          <button class="nav-item" data-view="studio" type="button">分身配置</button>
+          <button class="nav-item" data-view="insights" type="button">销售洞察</button>
+        </nav>
+        <div class="share-box">
+          <span>当前 AI 名片</span>
+          <div class="card-switcher">
+            <select id="card-select" aria-label="选择 AI 名片"></select>
+            <button class="ghost-btn compact" id="new-card" type="button">新建</button>
+          </div>
+          <span>微信分享入口</span>
+          <div class="qr-code" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>真实版本会生成专属链接和二维码，并绑定客户来源。</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">从静态名片到可追踪的 AI 销售助手</p>
+            <h1 id="page-title">客户侧 AI 名片</h1>
+          </div>
+          <div class="status-strip">
+            <span><b id="lead-count">0</b> 位访客</span>
+            <span><b id="hot-count">0</b> 个高意向</span>
+          </div>
+        </section>
+
+        <section class="view active" id="card-view" data-title="客户侧 AI 名片">
+          <div class="client-experience">
+            <article class="profile-panel identity-panel">
+              <div class="identity-topline">
+                <span class="live-pill">AI 分身已上线</span>
+                <span class="source-pill">微信可分享</span>
+              </div>
+              <div class="profile-head">
+                <div class="avatar" id="avatar">林</div>
+                <div>
+                  <p class="identity-label">你好，我是</p>
+                  <h2 id="profile-name">林青</h2>
+                  <p id="profile-title">增长顾问 / 企业 AI 转型服务</p>
+                </div>
+              </div>
+              <p class="profile-summary" id="profile-summary">
+                我帮助中小企业把销售资料、案例和知识沉淀成 AI 销售分身，让客户更快理解价值，让销售更快识别高意向机会。
+              </p>
+              <div class="value-list" id="value-list"></div>
+              <div class="action-row">
+                <button class="primary-btn" id="book-call" type="button">预约沟通</button>
+                <button class="ghost-btn" id="add-wechat" type="button">加微信</button>
+              </div>
+              <div class="client-materials" id="client-materials" aria-label="业务资料入口"></div>
+            </article>
+
+            <section class="chat-panel ai-card-chat" aria-label="AI 问答">
+              <div class="chat-header">
+                <div>
+                  <span class="chat-kicker">自动介绍 · 随时追问</span>
+                  <h2>AI 正在帮客户理解你是谁、做什么、是否适合合作</h2>
+                  <p>客户不用读长资料，直接问 AI；你在后台看问题、留资和成交概率。</p>
+                </div>
+                <select id="visitor-select" aria-label="选择模拟访客">
+                  <option value="张总｜制造业老板">张总｜制造业老板</option>
+                  <option value="王经理｜教育机构">王经理｜教育机构</option>
+                  <option value="陈总｜招商加盟">陈总｜招商加盟</option>
+                </select>
+              </div>
+              <div class="quick-prompts" id="quick-prompts"></div>
+              <div class="chat-log" id="chat-log"></div>
+              <form class="chat-input" id="chat-form">
+                <input
+                  id="chat-message"
+                  autocomplete="off"
+                  placeholder="例如：你们怎么收费？有没有类似案例？"
+                />
+                <button type="submit">发送</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="studio-view" data-title="分身配置">
+          <div class="studio-grid">
+            <form class="editor-panel" id="profile-form">
+              <h2>个人与业务资料</h2>
+              <label>
+                姓名
+                <input id="input-name" value="林青" />
+              </label>
+              <label>
+                职位/定位
+                <input id="input-title" value="增长顾问 / 企业 AI 转型服务" />
+              </label>
+              <label>
+                简短介绍
+                <textarea id="input-summary" rows="4">我帮助中小企业把销售资料、案例和知识沉淀成 AI 销售分身，让客户更快理解价值，让销售更快识别高意向机会。</textarea>
+              </label>
+              <label>
+                业务知识库
+                <textarea id="input-knowledge" rows="8">服务包括 AI 销售名片、企业知识库问答、客户意向评分、销售跟进建议。适合 ToB 服务、咨询顾问、招商加盟、教育培训、房产家装、医美大健康等高客单价销售场景。第一版通常 2-4 周上线，费用根据资料量、页面定制、后台功能和模型调用量评估。案例：帮助一家招商公司把 40 页项目介绍整理成 AI 问答页，销售能看到客户问了价格、加盟条件和城市保护政策，跟进优先级更清楚。</textarea>
+              </label>
+              <button class="primary-btn" type="submit">保存并更新 AI 分身</button>
+              <p class="form-error" id="profile-save-status"></p>
+            </form>
+
+            <aside class="upload-panel">
+              <h2>资料管道</h2>
+              <div class="drop-zone">
+                <input id="file-input" type="file" multiple />
+                <strong>上传 PDF / PPT / 视频文案</strong>
+                <p>支持 TXT、MD、CSV、DOCX、PPTX、XLSX；PDF 先做轻量解析。</p>
+              </div>
+              <div class="file-list" id="file-list"></div>
+              <p class="form-error" id="file-upload-status"></p>
+              <div class="workflow coze-workflow">
+                <h3>Coze 前台发布方式</h3>
+                <ol>
+                  <li>在 Coze 创建“AI 名片分身”智能体，上传个人资料、业务资料、案例和 FAQ。</li>
+                  <li>把智能体发布成 Coze 可访问链接，微信里转发这个线上链接。</li>
+                  <li>智能体通过插件/工作流把客户提问、联系方式、来源写回本应用后台。</li>
+                  <li>本应用负责销售看板：谁问了什么、意向分、跟进建议和客户资料沉淀。</li>
+                </ol>
+              </div>
+              <div class="workflow">
+                <h3>本地验证工作流</h3>
+                <ol>
+                  <li>上传资料，AI 提炼卖点、FAQ、适用客户。</li>
+                  <li>客户打开名片，AI 主动介绍并回答问题。</li>
+                  <li>系统记录问题、点击、留资和复访。</li>
+                  <li>后台输出意向评分、关注点和跟进建议。</li>
+                </ol>
+              </div>
+              <div class="share-builder">
+                <h3>生成本地测试链接</h3>
+                <p class="helper-text">这个链接只用于本机验证，不是正式发给客户的链接。正式客户入口应使用 Coze 发布链接或线上域名。</p>
+                <label>
+                  客户名称
+                  <input id="share-visitor" value="李总｜微信转发" />
+                </label>
+                <label>
+                  来源
+                  <select id="share-source">
+                    <option value="wechat">微信</option>
+                    <option value="qrcode">二维码</option>
+                    <option value="campaign">活动</option>
+                    <option value="direct">直接访问</option>
+                  </select>
+                </label>
+                <div class="share-link-row">
+                  <input id="share-link" readonly />
+                  <button class="ghost-btn compact" id="copy-share-link" type="button">复制</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="insights-view" data-title="销售洞察">
+          <div class="insights-layout">
+            <section class="lead-list-panel">
+              <div class="section-title">
+                <h2>访客线索</h2>
+                <div class="button-group">
+                  <button class="ghost-btn compact" id="export-leads" type="button">导出 CSV</button>
+                  <button class="ghost-btn compact" id="reset-data" type="button">重置演示数据</button>
+                </div>
+              </div>
+              <div class="lead-list" id="lead-list"></div>
+            </section>
+            <section class="lead-detail-panel">
+              <div id="lead-detail" class="empty-detail">
+                选择一位访客查看意向分析。
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="contact-modal" hidden>
+      <form class="contact-modal" id="contact-form">
+        <div class="modal-head">
+          <h2>预约沟通</h2>
+          <button class="icon-close" id="close-contact" type="button" aria-label="关闭">×</button>
+        </div>
+        <label>
+          姓名
+          <input id="contact-name" required placeholder="请输入姓名" />
+        </label>
+        <label>
+          电话/微信
+          <input id="contact-phone" required placeholder="便于销售联系你" />
+        </label>
+        <label>
+          需求描述
+          <textarea id="contact-need" rows="4" placeholder="例如：想了解费用、案例、落地周期"></textarea>
+        </label>
+        <label>
+          期望沟通时间
+          <input id="contact-time" placeholder="例如：本周五下午" />
+        </label>
+        <button class="primary-btn" type="submit">提交预约</button>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="admin-login-modal" hidden>
+      <form class="contact-modal" id="admin-login-form">
+        <div class="modal-head">
+          <h2>后台登录</h2>
+        </div>
+        <label>
+          管理密码
+          <input id="admin-password" type="password" required placeholder="请输入管理密码" />
+        </label>
+        <p class="form-error" id="admin-login-error"></p>
+        <button class="primary-btn" type="submit">进入后台</button>
+      </form>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
